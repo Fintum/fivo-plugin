@@ -1,0 +1,56 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "fivo",
+  "version": "1.0.0",
+  "description": "Your work memory in your AI assistant: meetings, reports, tasks and connected tools in one knowledge graph.",
+  "author": {
+    "name": "Fivo",
+    "url": "https://fivo.ai"
+  },
+  "homepage": "https://fivo.ai",
+  "repository": "https://github.com/Fintum/fivo-plugin",
+  "license": "MIT",
+  "keywords": [
+    "fivo",
+    "mcp",
+    "meetings",
+    "knowledge-graph",
+    "crm",
+    "productivity",
+    "work-memory"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Fivo",
+        "shortDescription": "Your work memory, with a source for every answer.",
+        "longDescription": "Fivo turns your meetings, Fivo reports, tasks, calendar and connected tools (CRM, mail, chat, tickets, code, docs) into one knowledge graph, the Fivo Brain, filtered to what you may read. Ask your assistant to prepare a meeting or a 1:1, review an account, write your weekly digest, follow up on who promised what, or find what was decided and where, with a link to every source. Read-only: Fivo never sends, edits or deletes anything.",
+        "developerName": "Fivo",
+        "category": "Productivity",
+        "websiteURL": "https://fivo.ai",
+        "privacyPolicyURL": "https://fivo.ai/privacy-policy",
+        "termsOfServiceURL": "https://fivo.ai/terms-of-service",
+        "supportURL": "https://fivo.ai/contact",
+        "defaultPrompt": [
+          "Prepare me for my next meeting with Northwind",
+          "What did we decide about pricing in last week's meetings?",
+          "Which commitments do I still owe, and to whom?"
+        ],
+        "brandColor": "#5271FF",
+        "composerIcon": "./assets/logo.svg",
+        "logo": "./assets/logo.svg"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [],
+          "negative": []
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "First release: the Fivo MCP server and the Fivo skill."
+      }
+    }
+  }
+}

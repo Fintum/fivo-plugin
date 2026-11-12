@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.fivo/fivo",
+  "title": "Fivo",
+  "description": "Your work memory: meetings, reports, tasks and connected tools in one knowledge graph.",
+  "version": "1.0.0",
+  "websiteUrl": "https://fivo.ai",
+  "repository": {
+    "url": "https://github.com/Fintum/fivo-plugin",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://core.fivo.ai/mcp/v1"
+    }
+  ]
+}

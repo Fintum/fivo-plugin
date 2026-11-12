@@ -1,0 +1,29 @@
+{
+  "name": "fivo",
+  "displayName": "Fivo",
+  "version": "1.0.0",
+  "description": "Your work memory in your AI assistant: meetings, reports, tasks and connected tools in one knowledge graph.",
+  "author": {
+    "name": "Fivo",
+    "url": "https://fivo.ai"
+  },
+  "logo": "./assets/logo.svg",
+  "homepage": "https://fivo.ai",
+  "repository": "https://github.com/Fintum/fivo-plugin",
+  "keywords": [
+    "fivo",
+    "mcp",
+    "meetings",
+    "knowledge-graph",
+    "crm",
+    "productivity",
+    "work-memory"
+  ],
+  "category": "Productivity",
+  "mcpServers": "./.antigravity-plugin/mcp_config.json",
+  "suggestedPrompts": [
+    "Prepare me for my next meeting with Northwind",
+    "What did we decide about pricing in last week's meetings?",
+    "Which commitments do I still owe, and to whom?"
+  ]
+}

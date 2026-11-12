@@ -1,0 +1,19 @@
+name: fivo
+type: remote
+dynamic:
+  tools: true
+meta:
+  category: productivity
+  tags:
+    - productivity
+    - meetings
+    - knowledge-graph
+    - crm
+    - remote
+about:
+  title: Fivo
+  description: Your work memory. Search meetings, reports, tasks and connected tools (CRM, mail, chat, tickets, docs) in one knowledge graph, with a source for every answer
+  icon: https://www.google.com/s2/favicons?domain=fivo.ai&sz=64
+remote:
+  transport_type: streamable-http
+  url: https://core.fivo.ai/mcp/v1

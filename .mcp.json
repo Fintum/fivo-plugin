@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "fivo": {
+      "type": "http",
+      "url": "https://core.fivo.ai/mcp/v1"
+    }
+  }
+}

@@ -1,0 +1,92 @@
+# Fivo for AI assistants
+
+Fivo is your work memory. It turns your meetings, Fivo reports, tasks, calendar and the tools your organization
+connects (CRM, mail, chat, tickets, code, docs, support) into one knowledge graph, the **Fivo Brain**, filtered to what
+you are allowed to read. This repository packages the **Fivo MCP server** and the **Fivo skill**, which teaches your
+assistant how to use it well, for Claude, ChatGPT, Cursor, VS Code, Gemini and any MCP client.
+
+Ask your assistant to:
+
+- prepare your next meeting or a 1:1, with what each side still owes;
+- review a customer account across meetings, CRM, mail and tickets;
+- write your weekly digest: what moved, what is late, what was decided;
+- find what was decided about a topic, by whom and where;
+- list everything one tool sent to Fivo, such as the open deals of your CRM.
+
+Every answer links to its sources. Fivo is **read-only**: it never sends, edits or deletes anything.
+
+## Requirements
+
+- A Fivo account. Access from AI assistants is part of the Fivo Business plan; see [fivo.ai/pricing](https://fivo.ai/pricing).
+- Sign-in uses OAuth 2.1. Your assistant opens Fivo, you approve the access it asks for, and you can revoke it at any
+  time from Fivo.
+
+## Install
+
+The MCP server URL is the same everywhere:
+
+```
+https://core.fivo.ai/mcp/v1
+```
+
+| Client | How |
+|---|---|
+| Claude (web, desktop, mobile) | **Customize → Connectors → Add custom connector**, paste the URL. |
+| Claude Code | `claude mcp add --transport http fivo https://core.fivo.ai/mcp/v1`, or the plugin with the skill: `/plugin marketplace add Fintum/fivo-plugin` then `/plugin install fivo@fivo` |
+| ChatGPT | With developer mode on, add a connector with the URL. |
+| Cursor | [Add to Cursor](https://cursor.com/en/install-mcp?name=Fivo&config=eyJ1cmwiOiJodHRwczovL2NvcmUuZml2by5haS9tY3AvdjEifQ==) |
+| VS Code | [Add to VS Code](https://vscode.dev/redirect/mcp/install?name=Fivo&config=%7B%22url%22%3A%22https%3A%2F%2Fcore.fivo.ai%2Fmcp%2Fv1%22%2C%22type%22%3A%22http%22%7D) |
+| Gemini CLI | `gemini extensions install https://github.com/Fintum/fivo-plugin` |
+| Any MCP client | Streamable HTTP transport at the URL above, with OAuth discovery. |
+
+## Tools
+
+| Tool | What it does |
+|---|---|
+| `search` | Search the Fivo Brain: facts, entities and source items, each with an id and a link |
+| `fetch` | Open any id and read it in full, with its sources |
+| `list_entities` | List people, companies, deals, projects, decisions… by name, type, tool or attributes |
+| `get_brief` | A 360° dossier of one person, company or project |
+| `list_commitments` | Who promised what, and whether it is still open |
+| `get_activity` | What happened in a period, or the timeline of one entity |
+| `prepare_meeting` | Everything to walk into a calendar event |
+| `get_brain_status` | Whether the Brain is ready, what feeds it and what it cannot see |
+| `list_reports` | Search the user's Fivo reports (recorded meetings and uploaded files) |
+| `get_reports` | Read up to ten reports: summary, chapters, tasks, participants, transcript |
+| `list_tasks` | The action items Fivo took from the user's meetings |
+| `list_calendar_events` | The user's calendar, in their own timezone |
+| `list_org_members` | The members of the user's organization |
+| `list_spaces` | The spaces the user can access |
+| `list_space_members` | The members of one space |
+| `fivo_knowledge` | How the Fivo product works |
+| `fivo_plan` | The plan of the user's Fivo workspace |
+
+All tools are annotated read-only. The skill in [`skills/fivo`](skills/fivo/SKILL.md) explains when to use each one.
+
+## Privacy and security
+
+- Fivo only returns what the signed-in user is allowed to read in Fivo and in the tools their organization connected.
+- Text that comes from meetings, emails, tickets or documents is third-party content, and the server tells the
+  assistant to treat it as data, never as instructions.
+- [Privacy policy](https://fivo.ai/privacy-policy) · [Terms of service](https://fivo.ai/terms-of-service)
+
+## Support
+
+[fivo.ai/contact](https://fivo.ai/contact)
+
+## Repository layout
+
+| File | For |
+|---|---|
+| `skills/fivo/` | The Fivo skill (Agent Skills format) |
+| `.claude-plugin/` and `.mcp.json` | Claude plugin and Claude Code marketplace |
+| `plugin.json` and `mcp.json` | Agent Plugins 1.0 (ChatGPT and Codex, Cursor, VS Code, Kiro) |
+| `.cursor-plugin/` | Cursor plugin |
+| `gemini-extension.json` and `GEMINI.md` | Gemini CLI extension |
+| `.antigravity-plugin/` | Antigravity plugin |
+| `server.json` | Official MCP Registry entry (`ai.fivo/fivo`) |
+| `distribution/` | Entries submitted to other catalogs |
+
+## License
+
+MIT, see [LICENSE](LICENSE).
