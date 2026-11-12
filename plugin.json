@@ -37,8 +37,8 @@
           "Which commitments do I still owe, and to whom?"
         ],
         "brandColor": "#5271FF",
-        "composerIcon": "./assets/logo.svg",
-        "logo": "./assets/logo.svg"
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
       },
       "review": {
         "test_cases": {

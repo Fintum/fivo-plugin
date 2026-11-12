@@ -13,7 +13,7 @@ meta:
 about:
   title: Fivo
   description: Your work memory. Search meetings, reports, tasks and connected tools (CRM, mail, chat, tickets, docs) in one knowledge graph, with a source for every answer
-  icon: https://www.google.com/s2/favicons?domain=fivo.ai&sz=64
+  icon: https://raw.githubusercontent.com/Fintum/fivo-plugin/main/assets/logo.png
 remote:
   transport_type: streamable-http
   url: https://core.fivo.ai/mcp/v1

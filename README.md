@@ -72,7 +72,7 @@ All tools are annotated read-only. The skill in [`skills/fivo`](skills/fivo/SKIL
 
 ## Support
 
-[fivo.ai/contact](https://fivo.ai/contact)
+[info@fivo.ai](mailto:info@fivo.ai) · [fivo.ai/contact](https://fivo.ai/contact)
 
 ## Repository layout
 

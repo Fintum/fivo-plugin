@@ -4,7 +4,8 @@
   "description": "Fivo plugin marketplace for Claude Code",
   "owner": {
     "name": "Fivo",
-    "url": "https://fivo.ai"
+    "url": "https://fivo.ai",
+    "email": "info@fivo.ai"
   },
   "plugins": [
     {
@@ -14,7 +15,8 @@
       "version": "1.0.0",
       "author": {
         "name": "Fivo",
-        "url": "https://fivo.ai"
+        "url": "https://fivo.ai",
+        "email": "info@fivo.ai"
       },
       "source": "./",
       "category": "productivity",
