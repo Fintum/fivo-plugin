@@ -22,8 +22,8 @@
   "category": "Productivity",
   "mcpServers": "./.antigravity-plugin/mcp_config.json",
   "suggestedPrompts": [
-    "Prepare me for my next meeting with Northwind",
-    "What did we decide about pricing in last week's meetings?",
+    "Prepare me for my next meeting: who is coming and what we owe each other",
+    "What did we decide in last week's meetings? Link the sources",
     "Which commitments do I still owe, and to whom?"
   ]
 }

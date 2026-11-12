@@ -32,8 +32,8 @@
         "termsOfServiceURL": "https://fivo.ai/terms-of-service",
         "supportURL": "https://fivo.ai/contact",
         "defaultPrompt": [
-          "Prepare me for my next meeting with Northwind",
-          "What did we decide about pricing in last week's meetings?",
+          "Prepare me for my next meeting: who is coming and what we owe each other",
+          "What did we decide in last week's meetings? Link the sources",
           "Which commitments do I still owe, and to whom?"
         ],
         "brandColor": "#5271FF",
