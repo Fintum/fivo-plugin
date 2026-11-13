@@ -42,8 +42,52 @@
       },
       "review": {
         "test_cases": {
-          "positive": [],
-          "negative": []
+          "positive": [
+            {
+              "description": "Summarize a recorded meeting and list its chapters",
+              "user_prompt": "What does the Fivo Tutorial explain? Give me its main chapters.",
+              "tools_triggered": "list_reports get_reports",
+              "expected_behavior": "The Fivo Tutorial (recorded on 10 Oct 2025) introduces Fivo: its goal is to save time by having Fivo join meetings automatically through integrations.\n\nChapters:\n- Welcome and introduction\n- Setting up integrations (Google Calendar and Notion, in a few clicks)\n- How it works in practice: Fivo joins scheduled meetings without a manual invitation\n\nSource: https://app.fivo.ai/reports/3ae7e512-71fd-47f8-8762-b2d640125762\n\n*Data: the review account's own Fivo reports (\"Fivo Tutorial\", \"Fivo product documentation\", \"Fivo for AI assistants\").*"
+            },
+            {
+              "description": "Answer a question from the user's knowledge graph with citations",
+              "user_prompt": "According to my Fivo documents, how does the Fivo Brain work and what feeds it?",
+              "tools_triggered": "search fetch",
+              "expected_behavior": "The Fivo Brain is a knowledge graph that Fivo builds from your meetings, Fivo reports, tasks, calendar and the tools your organization connects (CRM, mail, chat, tickets, docs), filtered to what you are allowed to read. Each fact links to the report or record it came from.\n\nSources: \"Fivo for AI assistants\" and \"Fivo product documentation\" (links to app.fivo.ai/reports/...).\n\n*Data: the review account's own Fivo reports (\"Fivo Tutorial\", \"Fivo product documentation\", \"Fivo for AI assistants\").*"
+            },
+            {
+              "description": "List the action items taken from the user's meetings",
+              "user_prompt": "Which tasks came out of my Fivo reports?",
+              "tools_triggered": "list_tasks",
+              "expected_behavior": "Three open tasks from the Fivo Tutorial (10 Oct 2025), all To Do with the highest priority:\n- Integrate Google Calendar to sync meetings\n- Integrate Notion for daily tools\n- Set up Fivo to join scheduled meetings automatically\n\n*Data: the review account's own Fivo reports (\"Fivo Tutorial\", \"Fivo product documentation\", \"Fivo for AI assistants\").*"
+            },
+            {
+              "description": "Explain how to connect Fivo to an AI assistant",
+              "user_prompt": "How do I connect Fivo to an AI assistant like ChatGPT or Claude?",
+              "tools_triggered": "fivo_knowledge",
+              "expected_behavior": "Add Fivo's MCP server, https://core.fivo.ai/mcp/v1, as a connector or app in the assistant and sign in with your Fivo account; you approve the access on Fivo's consent page and can revoke it from Fivo at any time."
+            },
+            {
+              "description": "Report whether the knowledge graph is ready and what it can see",
+              "user_prompt": "Is my Fivo Brain ready, and what can it see?",
+              "tools_triggered": "get_brain_status",
+              "expected_behavior": "Your personal Fivo Brain is active: it has read your 2 uploaded Fivo documents and is fed by Fivo reports. It only knows what reached it and what you may read, and Google Drive feeds only the files you pick.\n\n*Data: the review account's own Fivo reports (\"Fivo Tutorial\", \"Fivo product documentation\", \"Fivo for AI assistants\").*"
+            }
+          ],
+          "negative": [
+            {
+              "description": "General creative writing with no work data involved",
+              "user_prompt": "Write a short poem about autumn in Madrid."
+            },
+            {
+              "description": "Public, real-time information that Fivo does not hold",
+              "user_prompt": "What will the weather be in Madrid tomorrow?"
+            },
+            {
+              "description": "Generic programming help unrelated to the user's meetings or tools",
+              "user_prompt": "Explain how binary search works and write it in Python."
+            }
+          ]
         },
         "commerce": false,
         "commerce_description": "This plugin does not sell products or process payments."
