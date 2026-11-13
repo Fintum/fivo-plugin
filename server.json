@@ -3,7 +3,7 @@
   "name": "ai.fivo/fivo",
   "title": "Fivo",
   "description": "Your work memory: meetings, reports, tasks and connected tools in one knowledge graph.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://fivo.ai",
   "repository": {
     "url": "https://github.com/Fintum/fivo-plugin",

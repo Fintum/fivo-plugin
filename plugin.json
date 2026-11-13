@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "fivo",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Your work memory in your AI assistant: meetings, reports, tasks and connected tools in one knowledge graph.",
   "author": {
     "name": "Fivo",
@@ -23,7 +23,7 @@
     "com.openai": {
       "interface": {
         "displayName": "Fivo",
-        "shortDescription": "Your work memory, with a source for every answer.",
+        "shortDescription": "Work memory, with sources",
         "longDescription": "Fivo turns your meetings, Fivo reports, tasks, calendar and connected tools (CRM, mail, chat, tickets, code, docs) into one knowledge graph, the Fivo Brain, filtered to what you may read. Ask your assistant to prepare a meeting or a 1:1, review an account, write your weekly digest, follow up on who promised what, or find what was decided and where, with a link to every source. Read-only: Fivo never sends, edits or deletes anything.",
         "developerName": "Fivo",
         "category": "Productivity",
