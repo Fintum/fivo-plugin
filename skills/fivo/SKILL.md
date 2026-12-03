@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Fivo MCP server (https://core.fivo.ai/mcp/v1) connected and signed in with a Fivo account.
 metadata:
   author: Fivo
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Fivo
@@ -18,7 +18,8 @@ All Fivo tools are read-only. Fivo never sends, edits or deletes anything. When 
 use Fivo to find it and tell them where it lives (`provider`, `external_id`, `url`), or use that tool's own connector.
 
 If no Fivo tool is available, tell the user to connect Fivo in their assistant with the URL
-`https://core.fivo.ai/mcp/v1` and sign in with their Fivo account.
+`https://core.fivo.ai/mcp/v1` and sign in with their Fivo account. In Grok Bot and Cursor, Fivo's consent page names
+the client "Cursor": that is expected.
 
 ## Pick the tool
 
@@ -72,6 +73,10 @@ The full parameters of each tool are in [references/tools.md](references/tools.m
     language that the owner of their Fivo workspace can change the plan in Fivo, and do not retry.
 
 ## Workflows
+
+The first five workflows also ship as skills of their own, with the answer to give: `fivo-meeting-prep`,
+`fivo-account-review`, `fivo-weekly-digest`, `fivo-one-on-one` and `fivo-decision-log`. When one is installed, follow
+it; the steps below are the short version.
 
 ### Prepare a meeting
 1. `list_calendar_events` to find it (pass `date_from`/`date_to` around the date; the default window is today plus 7 days).

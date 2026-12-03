@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "fivo",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Your work memory in your AI assistant: meetings, reports, tasks and connected tools in one knowledge graph.",
   "author": {
     "name": "Fivo",
@@ -93,7 +93,7 @@
         "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "First release: the Fivo MCP server and the Fivo skill."
+        "release_notes": "Five workflow skills: meeting prep, weekly digest, account review, one-on-one and decision log."
       }
     }
   }

@@ -15,6 +15,21 @@ jobs:
         with:
           python-version: "3.12"
       - run: python scripts/check_manifests.py
+      - name: Cursor manifest matches Cursor's plugin schema
+        run: |
+          python -m pip install --quiet jsonschema
+          python - <<'PY'
+          import json
+          import sys
+          from jsonschema import Draft7Validator, FormatChecker
+
+          schema = json.load(open("scripts/schemas/cursor-plugin.schema.json"))
+          manifest = json.load(open(".cursor-plugin/plugin.json"))
+          errors = list(Draft7Validator(schema, format_checker=FormatChecker()).iter_errors(manifest))
+          for error in errors:
+              print(f"/{'/'.join(map(str, error.absolute_path))}: {error.message}", file=sys.stderr)
+          sys.exit(1 if errors else 0)
+          PY
 
   publish-registry:
     if: startsWith(github.ref, 'refs/tags/v')
