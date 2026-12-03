@@ -11,11 +11,12 @@ The user wants one picture of a customer, built from every tool that reached Fiv
 ## Steps
 
 1. `get_brief` for the company, with its `ent:` id or exact name. If the name is ambiguous, `search` for it and ask
-   which one. Keep its id for the next calls.
+   which one. Keep its id, and the `ent:` ids of its main contacts from `related.people`.
 2. `get_activity` with `about=<its id>` and `since` 90 days back: its own sources plus the CRM records of its deals
    and contacts.
-3. `list_reports` with `related_to=<its id>` and `brain=true` for the Fivo meetings about it.
-4. `list_commitments` with `person=anyone`, kept to the people around the account.
+3. `list_reports` with `related_to=<its id>`, `limit_days=90` and `brain=true` for the Fivo meetings about it.
+4. `list_commitments` with `person=<contact id>`, once per main contact, for what they promised; then with
+   `person=me`, keeping only the user's promises made in this account's meetings, emails or tickets.
 5. Before stating the amount, stage, owner or next step of a deal or ticket, `fetch` its `src:` id.
 
 ## Answer

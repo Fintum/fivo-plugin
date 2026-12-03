@@ -11,17 +11,20 @@ what to ask.
 
 ## Steps
 
-1. Find the event with `list_calendar_events`: `date_from` a week back, `date_to` two weeks ahead, and `participant`
-   when the user names someone. If several events match, ask which one.
+1. Find the event with `list_calendar_events`: `date_from` today or the day the user gives (a past day only for a
+   meeting that already happened), `date_to` when it may be over a week away, and `participant` when the user names
+   someone. Events come oldest first, 20 per page: if it is not there, call again with `offset=20`, then 40. Of a
+   recurring meeting take the next one not yet started, unless the user gave a day. If several still match, ask.
 2. Call `prepare_meeting` with its `event_id`. It returns each attendee's card with recent facts and the commitments
-   they owe, the user's open commitments and the previous reports with them.
+   they owe, all of the user's open commitments (`my_commitments`, not only those to them) and previous reports.
 3. When a previous meeting matters, read it with `get_reports`. Before stating the amount, stage or date of a deal on
    the table, `fetch` its `src:` id.
 
 ## Answer
 
 - **Who is coming** and what each person cares about.
-- **What each side owes**: the user's open commitments to them, and theirs to the user.
+- **What each side owes**: what each attendee owes, and only the user's commitments whose `promise` or `text` names
+  an attendee or their company.
 - **Last meetings** with them, with date and link.
 - **Three questions** worth asking, grounded in the points above.
 

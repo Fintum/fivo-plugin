@@ -79,7 +79,8 @@ The first five workflows also ship as skills of their own, with the answer to gi
 it; the steps below are the short version.
 
 ### Prepare a meeting
-1. `list_calendar_events` to find it (pass `date_from`/`date_to` around the date; the default window is today plus 7 days).
+1. `list_calendar_events` to find it (`date_from` today or the meeting's day, never earlier for an upcoming one; the
+   default window is today plus 7 days, 20 events per page, oldest first: page with `offset`).
 2. `prepare_meeting` with its `event_id`.
 3. Give who is coming and what they care about, what each side still owes, the last reports with them, and three
    questions worth asking. Cite each point.
@@ -88,13 +89,13 @@ it; the steps below are the short version.
 1. `get_brief` for the company (an `ent:` id, or its exact name).
 2. `get_activity` with `about=<its id>` and a `since` 90 days back: its own sources plus the CRM records of its deals and
    contacts.
-3. `list_reports` with `related_to=<its id>` and `brain=true` for the Fivo meetings about it.
-4. `list_commitments` with `person=anyone`, kept to the people around it.
+3. `list_reports` with `related_to=<its id>`, `limit_days=90` and `brain=true` for the Fivo meetings about it.
+4. `list_commitments` with `person=<ent: id>` of each main contact, and with `person=me` for the user's side.
 5. Cover relationship, open deals or tickets, risks, promises and next steps.
 
 ### Weekly digest
 1. `get_activity` for the window (default 7 days).
-2. `list_commitments` with `overdue=true`, and again with `status=open`.
+2. `list_commitments` with `person=anyone` and `overdue=true`, and again with `person=me` for the user's open ones.
 3. `search` for decisions in that period (`since`, `until`).
 4. Group it into what moved, what is late, what was decided and what needs the user.
 

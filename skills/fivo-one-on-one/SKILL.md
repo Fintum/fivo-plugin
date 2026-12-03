@@ -13,9 +13,12 @@ promised the other.
 
 1. `get_brief` for the person, with an `ent:` id, a member's email or an exact name. If the name is ambiguous,
    `list_org_members` gives the emails to tell people apart.
-2. `list_commitments` with `person=<their id or email>` and `status=any`.
+2. `list_commitments` with `person=<their id or email>` and `status=any` for what they promised, then with
+   `person=me` for the user's. It cannot filter by whom a promise is to: keep the user's promises whose `promise` or
+   `text` names this person, and say that list may be incomplete.
 3. `get_activity` with `about=<their id>` and `since` 30 days back.
-4. `list_tasks` with `assignee=<their name>` for the action items Fivo took from meetings.
+4. `list_tasks` with `assignee=<their name>` for the open action items Fivo took from meetings (only `To Do` and
+   `In Progress` by default), and again with `status=["Done", "Blocked"]` for their wins and what is stuck.
 5. When a meeting matters, read it with `get_reports`.
 
 ## Answer

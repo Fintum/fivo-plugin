@@ -10,7 +10,9 @@
 - The `fivo` skill points to them, and says that in Grok Bot and Cursor Fivo's consent page names the client "Cursor".
 - `scripts/check_manifests.py` checks the Cursor manifest against a copy of Cursor's schema
   (`scripts/schemas/cursor-plugin.schema.json`: keys, author, name, client versions and paths) and fails on an MCP
-  `auth` block without `CLIENT_ID`. CI also validates the manifest against that schema with `jsonschema`.
+  `auth` block without `CLIENT_ID`, and a skill whose `description` is not on one line. CI also validates the manifest
+  against that schema with Ajv and its formats, as Cursor's catalog does (`scripts/validate_cursor_schema.mjs`), and
+  fails when the copy drifts from Cursor's schema on `main`.
 - README: how to install in Grok Bot and the list of skills.
 
 ## 1.0.1 — 2026-11-12

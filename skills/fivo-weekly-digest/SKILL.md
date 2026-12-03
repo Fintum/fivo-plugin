@@ -13,7 +13,8 @@ was away").
 
 1. `get_activity` with `since` at the start of the window, and `until` when it does not end today. Follow
    `next_cursor` while the sources still add something.
-2. `list_commitments` with `overdue=true`, and again with `status=open`.
+2. `list_commitments` with `person=anyone`, `overdue=true` and `limit=50` for everyone's late promises, then with
+   `person=me` for the user's own open ones.
 3. `search` for the decisions taken in the window, with `since` and `until`, and `fetch` the ones you will report.
 4. An excerpt can be cut to fit the page: `fetch` the source before saying a detail is missing.
 
@@ -22,9 +23,9 @@ was away").
 Four short sections, one or two lines per item:
 
 - **What moved**: deals, projects and tasks that advanced.
-- **What is late**: overdue commitments, with who owes what to whom.
+- **What is late**: overdue commitments, with who owes each one (`owner`) and to whom when its `promise` says so.
 - **What was decided**: each decision with its date and where it was taken.
-- **What needs the user**: their open commitments and the questions waiting on them.
+- **What needs the user**: their own open commitments, overdue first.
 
 Merge the same item seen in several meetings or tools into one line, and keep who said or owes what.
 

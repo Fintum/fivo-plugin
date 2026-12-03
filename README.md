@@ -104,7 +104,7 @@ server's prompts offer the same five workflows as prompts.
 | `.antigravity-plugin/` | Antigravity plugin |
 | `server.json` | Official MCP Registry entry (`ai.fivo/fivo`) |
 | `distribution/` | Entries submitted to other catalogs |
-| `scripts/` | `check_manifests.py`, run in CI, and the copy of Cursor's plugin schema it checks against |
+| `scripts/` | `check_manifests.py` and `validate_cursor_schema.mjs`, run in CI, and the copy of Cursor's plugin schema they check against |
 | `CHANGELOG.md` | Release notes |
 
 ## License

@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SERVER_URL = "https://core.fivo.ai/mcp/v1"
 MAX_REGISTRY_DESCRIPTION = 100
 MAX_SKILL_DESCRIPTION = 1024
+BLOCK_SCALAR = re.compile(r"[>|][-+0-9]*\s*(#.*)?")
 CURSOR_MANIFEST = ".cursor-plugin/plugin.json"
 CURSOR_SCHEMA = "scripts/schemas/cursor-plugin.schema.json"
 CURSOR_PATH_FIELDS = ("logo", "skills", "mcpServers", "rules", "agents", "commands", "hooks")
@@ -51,6 +52,8 @@ def skill_problems() -> list[str]:
         description = fields.get("description", "")
         if not description:
             problems.append(f"{skill}: no description")
+        if BLOCK_SCALAR.fullmatch(description.strip()):
+            problems.append(f"{skill}: description must be on one line")
         if len(description) > MAX_SKILL_DESCRIPTION:
             problems.append(f"{skill}: description over {MAX_SKILL_DESCRIPTION} characters")
         if ": " in description:
@@ -78,7 +81,7 @@ def cursor_path_problems(field: str, value: str) -> list[str]:
 
 
 def cursor_problems() -> list[str]:
-    """Check the Cursor manifest against the copy of Cursor's schema; CI runs the full schema with jsonschema."""
+    """Check the Cursor manifest against the copy of Cursor's schema; CI runs the full schema with Ajv (validate_cursor_schema.mjs)."""
     schema = load(CURSOR_SCHEMA)
     manifest = load(CURSOR_MANIFEST)
     allowed = schema["properties"]
