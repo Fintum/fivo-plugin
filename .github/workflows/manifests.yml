@@ -15,6 +15,25 @@ jobs:
         with:
           python-version: "3.12"
       - run: python scripts/check_manifests.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Ajv as Cursor's plugin catalog does
+        run: npm install --no-save --prefix "$RUNNER_TEMP/ajv" ajv ajv-formats
+      - name: Cursor manifest matches Cursor's plugin schema
+        run: node scripts/validate_cursor_schema.mjs
+        env:
+          NODE_PATH: ${{ runner.temp }}/ajv/node_modules
+      - name: Copy of Cursor's plugin schema matches cursor/plugins main
+        shell: bash
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/cursor/plugins/main/schemas/plugin.schema.json \
+            | jq -S 'del(.["$comment"])' > "$RUNNER_TEMP/upstream.schema.json"
+          jq -S 'del(.["$comment"])' scripts/schemas/cursor-plugin.schema.json > "$RUNNER_TEMP/copy.schema.json"
+          if ! diff -u "$RUNNER_TEMP/copy.schema.json" "$RUNNER_TEMP/upstream.schema.json"; then
+            echo "::error file=scripts/schemas/cursor-plugin.schema.json::Cursor changed its plugin schema. Refresh the copy with 'gh api repos/cursor/plugins/contents/schemas/plugin.schema.json --jq .content | base64 -d > scripts/schemas/cursor-plugin.schema.json', add back the \$comment with the new commit and date, and run scripts/validate_cursor_schema.mjs."
+            exit 1
+          fi
 
   publish-registry:
     if: startsWith(github.ref, 'refs/tags/v')
