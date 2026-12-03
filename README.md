@@ -86,6 +86,8 @@ server's prompts offer the same five workflows as prompts.
 - Fivo only returns what the signed-in user is allowed to read in Fivo and in the tools their organization connected.
 - Text that comes from meetings, emails, tickets or documents is third-party content, and the server tells the
   assistant to treat it as data, never as instructions.
+- Removing Fivo from your assistant does not always revoke its access (Grok Bot, for one, does not tell Fivo). To
+  revoke it, remove the app in Fivo, under MCP → Connected apps.
 - [Privacy policy](https://fivo.ai/privacy-policy) · [Terms of service](https://fivo.ai/terms-of-service)
 
 ## Support
