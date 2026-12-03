@@ -36,6 +36,7 @@ def versions() -> dict[str, str]:
                  ".antigravity-plugin/plugin.json", "gemini-extension.json", "server.json"]
     found = {name: load(name)["version"] for name in manifests}
     found[".claude-plugin/marketplace.json"] = marketplace
+    found[".cursor-plugin/marketplace.json"] = load(".cursor-plugin/marketplace.json")["metadata"]["version"]
     return found
 
 

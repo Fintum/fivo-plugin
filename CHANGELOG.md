@@ -2,6 +2,7 @@
 
 ## 1.1.0
 
+- `.cursor-plugin/marketplace.json`, so the repository can be imported as a team marketplace in Grok Bot and Cursor.
 - Grok Bot: the Cursor plugin follows the schema of Cursor's plugin catalog, which Grok Bot installs from. `author`
   keeps only `name` and `email` (info@fivo.ai), and the manifest adds `category`, `tags` and
   `minClientVersions.cursor` 3.13.0. There is no `auth` block: the client discovers OAuth from the server URL.
